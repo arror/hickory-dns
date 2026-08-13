@@ -56,8 +56,7 @@ pub async fn tls_exchange<P: RuntimeProvider<Tcp = S>, S: DnsTcpStream>(
     max_active_requests: Option<usize>,
     provider: P,
 ) -> Result<DnsExchange<P>, NetError> {
-    // The port (853) of DOT is for dns dedicated, SNI is unnecessary. (ISP block by the SNI name)
-    config.enable_sni = false;
+    config.enable_sni = true;
 
     let stream = provider
         .connect_tcp(remote_addr, None, Some(timeout))
